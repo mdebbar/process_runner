@@ -14,6 +14,7 @@ import 'dart:io'
         stderr,
         stdout;
 
+// ignore: deprecated_member_use
 import 'package:platform/platform.dart' show LocalPlatform, Platform;
 import 'package:process/process.dart' show LocalProcessManager, ProcessManager;
 
@@ -21,6 +22,7 @@ import '../process_runner.dart' show ProcessPool;
 
 import 'process_pool.dart' show ProcessPool;
 
+// ignore: deprecated_member_use
 const Platform defaultPlatform = LocalPlatform();
 
 /// Exception class for when a process fails to run, so we can catch
@@ -149,6 +151,7 @@ class ProcessRunner {
     this.decoder = const SystemEncoding(),
   })  : defaultWorkingDirectory = defaultWorkingDirectory ?? Directory.current,
         environment = environment ??
+            // ignore: deprecated_member_use
             Map<String, String>.from(defaultPlatform.environment);
 
   /// Set the [processManager] in order to allow injecting a test instance to
