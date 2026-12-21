@@ -51,7 +51,10 @@ void main() {
       final result = await processRunner
           .runProcess(<String>['cat', '--flutter'], failOk: true);
       expect(result.exitCode, isNot(equals(0)));
-      expect(result.stderr, contains(RegExp(r'(unrecognized|illegal) option')));
+      expect(
+        result.stderr,
+        contains(RegExp(r'(unrecognized|illegal) option|unexpected argument')),
+      );
     });
     test('runProcess captures detachedWithStdio stdout', () async {
       final result = await processRunner.runProcess(
@@ -66,7 +69,10 @@ void main() {
           failOk: true, startMode: ProcessStartMode.detachedWithStdio);
       expect(result.exitCode,
           equals(0)); // failed detached processes don't report an exit code.
-      expect(result.stderr, contains(RegExp(r'(unrecognized|illegal) option')));
+      expect(
+        result.stderr,
+        contains(RegExp(r'(unrecognized|illegal) option|unexpected argument')),
+      );
     });
     test('runProcess captures nothing with detached process', () async {
       final result = await processRunner.runProcess(
